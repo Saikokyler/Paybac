@@ -1,0 +1,90 @@
+:root{
+  --cyan-light:#7ebbb3;
+  --cyan-soft:#6ba8a0;
+  --cyan-main:#5fa9a0;
+  --cyan-dark:#3d7268;
+  --bg-dark:#1a3a38;
+  --bg-darker:#0f2522;
+  --fg:#e8f4f2;
+  --muted:#a8c9c5;
+  --border:#3d5a56;
+  --accent:#7ebbb3;
+  --card-bg:#1f4a47;
+}
+
+html,body,#__next{height:100%;margin:0;padding:0}
+body{
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  line-height:1.6;
+  color:var(--fg);
+  background:linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+  margin:0;
+}
+
+.container{max-width:900px;margin:0 auto;padding:24px 16px}
+
+h1,h2,h3{color:var(--fg);font-weight:600}
+h1{font-size:2rem;margin:0 0 8px 0}
+
+input,select,textarea{
+  padding:10px 12px;
+  border:2px solid var(--border);
+  border-radius:8px;
+  background:var(--card-bg);
+  color:var(--fg);
+  font-family:inherit;
+  transition:all 0.2s ease;
+}
+
+input::placeholder,textarea::placeholder{
+  color:var(--muted);
+}
+
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--cyan-main);
+  box-shadow:0 0 0 3px rgba(95,169,160,0.2);
+  background:var(--bg-dark);
+}
+
+button{
+  padding:10px 16px;
+  background:linear-gradient(135deg, var(--cyan-main) 0%, var(--accent) 100%);
+  color:var(--bg-dark);
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:0.95rem;
+  font-weight:500;
+  transition:all 0.2s ease;
+}
+
+button:hover{
+  transform:translateY(-1px);
+  box-shadow:0 4px 12px rgba(95,169,160,0.3);
+  background:linear-gradient(135deg, var(--accent) 0%, var(--cyan-light) 100%);
+}
+
+button:active{
+  transform:translateY(0);
+}
+
+button.secondary{
+  background:var(--cyan-dark);
+  color:var(--fg);
+}
+
+button.secondary:hover{
+  background:var(--cyan-main);
+  color:var(--bg-dark);
+}
+
+label{display:block;margin-bottom:6px;font-weight:500;color:var(--fg)}
+
+a{color:var(--cyan-light);text-decoration:none}
+a:hover{text-decoration:underline}
+
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg-dark)}
+::-webkit-scrollbar-thumb{background:var(--cyan-dark);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--cyan-main)}
