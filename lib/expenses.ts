@@ -1,0 +1,111 @@
+import type { ExpenseTemplate } from './types'
+
+export interface ExpandedExpenseItem {
+  id: string
+  templateId: string
+  name: string
+  amount: number
+  date: string
+  isPaid: boolean
+  isActive: boolean
+}
+
+export interface MonthlyExpenseSummary {
+  spent: number
+  potential: number
+  activeTotal: number
+  pendingActive: number
+}
+
+function getWeeklyDates(year: number, month: number, dayOfWeek: number): Date[] {
+  const dates: Date[] = []
+  const firstDay = new Date(year, month - 1, 1)
+  const lastDay = new Date(year, month, 0)
+
+  let current = new Date(firstDay)
+  current.setDate(current.getDate() - current.getDay() + dayOfWeek)
+  if (current < firstDay) current.setDate(current.getDate() + 7)
+
+  while (current <= lastDay) {
+    if (current.getMonth() === month - 1) {
+      dates.push(new Date(current))
+    }
+    current.setDate(current.getDate() + 7)
+  }
+
+  return dates
+}
+
+function getInstanceKey(templateId: string, date: string): string {
+  return `${templateId}_${date}`
+}
+
+export function expandMonthlyExpenses(
+  templates: ExpenseTemplate[],
+  monthKey: string,
+  paidMap: Record<string, boolean>,
+  activeMap: Record<string, boolean>
+): ExpandedExpenseItem[] {
+  const [year, monthNum] = monthKey.split('-').map(Number)
+  const items: ExpandedExpenseItem[] = []
+  const firstDay = `${year}-${String(monthNum).padStart(2, '0')}-01`
+
+  templates.forEach((template) => {
+    if (template.frequency === 'monthly' || template.frequency === 'start_of_month') {
+      items.push({
+        id: template.id,
+        templateId: template.id,
+        name: template.name,
+        amount: template.amount,
+        date: firstDay,
+        isPaid: paidMap[template.id] === true,
+        isActive: activeMap[template.id] !== false,
+      })
+      return
+    }
+
+    if (template.frequency === 'weekly' && template.dayOfWeek !== undefined) {
+      const dates = getWeeklyDates(year, monthNum, template.dayOfWeek)
+
+      dates.forEach((date) => {
+        const dateStr = date.toISOString().slice(0, 10)
+        const key = getInstanceKey(template.id, dateStr)
+
+        items.push({
+          id: key,
+          templateId: template.id,
+          name: template.name,
+          amount: template.amount,
+          date: dateStr,
+          isPaid: paidMap[key] === true,
+          isActive: activeMap[key] !== false,
+        })
+      })
+    }
+  })
+
+  return items
+}
+
+export function summarizeMonthlyExpenses(items: ExpandedExpenseItem[]): MonthlyExpenseSummary {
+  const spent = items
+    .filter((item) => item.isActive && item.isPaid)
+    .reduce((sum, item) => sum + item.amount, 0)
+
+  const activeTotal = items
+    .filter((item) => item.isActive)
+    .reduce((sum, item) => sum + item.amount, 0)
+
+  const potential = items.reduce((sum, item) => sum + item.amount, 0)
+
+  return {
+    spent,
+    potential,
+    activeTotal,
+    pendingActive: activeTotal - spent,
+  }
+}
+
+export function formatMoney(value: number): string {
+  return `$${value.toFixed(2)}`
+}
