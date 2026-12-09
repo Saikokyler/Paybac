@@ -1,0 +1,4 @@
+{
+  "installCommand": "bun install --filter @paybac/web",
+  "buildCommand": "bun run deploy:migrate && bun run build"
+}

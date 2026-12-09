@@ -8,4 +8,9 @@ out/
 *.log
 .DS_Store
 prisma/dev.db
+apps/web/.env
+apps/web/.env.local
+apps/web/.env.*.local
+apps/web/.next/
+apps/web/AGENTS.md
 *.tsbuildinfo
